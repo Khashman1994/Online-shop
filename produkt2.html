@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Bass X-100 - TechStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo">🚀 TechStore</div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="#">Kategorien</a></li>
+                <li><a href="#" onclick="document.getElementById('cart').classList.add('open')">Warenkorb</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="product-layout">
+            
+            <figure class="product-image">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80" alt="Hauptbild" class="main-photo">
+                    <span class="badge">Sale</span>
+                </div>
+                
+                <div class="image-gallery" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" alt="Ansicht 1" class="active" style="cursor: pointer; border-radius: 5px;">
+                    <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=200&q=80" alt="Ansicht 2" style="cursor: pointer; border-radius: 5px;">
+                    <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=200&q=80" alt="Ansicht 3" style="cursor: pointer; border-radius: 5px;">
+                </div>
+            </figure>
+
+            <div class="product-info">
+                <span class="category-tag" style="background-color: var(--primary-color); color: white; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.8rem; text-transform: uppercase;">Neuheit</span>
+                <h1 class="product-title" style="margin-top: 1rem;">Super Bass Kopfhörer X-100</h1>
+                <p class="product-price" style="font-size: 2rem; color: var(--primary-color); font-weight: bold;">199,99 €</p>
+                <p class="product-description" style="color: #555; margin-bottom: 2rem; line-height: 1.6;">
+                    Erlebe den besten Sound deines Lebens. Mit aktivem Noise-Cancelling und 40 Stunden Akkulaufzeit. Perfekt für unterwegs und zu Hause.
+                </p>
+
+                <form class="add-to-cart-form" action="">
+                    <div class="input-group" style="display: flex; gap: 0.5rem; align-items: center;">
+                        <label for="menge">Menge:</label>
+                        <input type="number" id="menge" min="1" value="1" required style="width: 60px; padding: 0.5rem; border: 2px solid #ccc; border-radius: 5px;">
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-left: 1rem;">In den Warenkorb</button>
+                </form>
+            </div>
+
+        </section>
+    </main>
+
+    <aside class="cart-sidebar" id="cart">
+        <div class="cart-header">
+            <h2>Dein Warenkorb</h2>
+            <button class="close-cart" onclick="document.getElementById('cart').classList.remove('open')">✖</button>
+        </div>
+        <div class="cart-items">
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                <div>
+                    <p><strong>Super Bass X-100</strong></p>
+                    <p>1 x 199,99 €</p>
+                </div>
+            </div>
+        </div>
+        <div class="cart-footer"> 
+            <p>Gesamtsumme: 199,99 €</p>
+            <button class="btn-primary">Zur Kasse</button>
+        </div>
+    </aside>
+
+    <footer class="site-footer" style="text-align: center; padding: 2rem; margin-top: 4rem; background-color: #222; color: white;">
+        <p>&copy; 2024 TechStore. Alle Rechte vorbehalten.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const mainPhoto = document.querySelector('.main-photo');
+            const thumbnails = document.querySelectorAll('.image-gallery img');
+
+            thumbnails.forEach(thumb => {
+                thumb.addEventListener('click', function() {
+                    mainPhoto.src = this.src;
+                    thumbnails.forEach(t => t.style.border = 'none');
+                    this.style.border = '2px solid var(--primary-color)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

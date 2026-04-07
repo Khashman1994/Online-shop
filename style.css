@@ -1,0 +1,309 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --primary-color: #1e90ff;
+    --secondary-color: #f0f0f0;
+    --text-color: #333;
+    --font-family: 'Arial', sans-serif;
+    --border-radius: 5px;
+    --transition-duration: 0.3s;
+}
+body{
+    font-family: var(--font-family);
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- HEADER & NAVIGATION --- */
+.site-header{
+    background-color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.main-nav ul{
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+.main-nav a{
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    transition: color var(--transition-duration);
+}
+
+.main-nav a:hover{
+    color: var(--primary-color);
+}
+
+/* --- HAUPTBEREICH & GRID --- */
+.container{
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+main.container{
+    flex: 1;
+}
+.product-layout{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    align-items: center;
+}
+.product-image img{
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    transition: transform var(--transition-duration);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* --- PRODUKT-INFOS --- */
+
+.category-tag{
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.product-card {
+    background-color: white;
+
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    transition: transform var(--transition-duration), box-shadow var(--transition-duration);
+   
+}
+ .product-card:hover {
+    
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+.image-container img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: red;
+    color: rgb(248, 238, 238);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.card-content {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.price {
+    font-weight: bold;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin: 1rem 0;
+}
+.product-title{
+   font-size: 2.5rem;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.product-price{
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+}
+
+.product-description {
+    color: #555;
+    margin-bottom: 2rem;
+}
+
+/* --- FORMULAR & BUTTONS --- */
+.add-to-cart-form {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.input-group input {
+    width: 60px;
+    padding: 0.5rem;
+    border: 2px solid #ccc;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+}
+
+
+.input-group input:focus-visible {
+    outline: 2px solid var(--primary-color);
+    border-color: transparent;
+}
+
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    font-size: 1.1rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color var(--transition-duration), transform var(--transition-duration);
+}
+
+.btn-primary:hover {
+    background-color: #0b6bc7; /* Etwas dunkleres Blau beim Hovern */
+    transform: translateY(-3px); /* Ein kleiner Sprung nach oben */
+    box-shadow: 0 4px 10px rgba(30, 144, 255, 0.4); /* Ein blauer Schatten für den Glüh-Effekt */
+}
+
+/* --- PSEUDO-ELEMENTE: Die Bewertungs-Sterne --- */
+.product-title::before {
+    content: "⭐⭐⭐⭐⭐ 4.9/5"; 
+    display: block; 
+    font-size: 1rem;
+    color: #ffc107; 
+    margin-bottom: 0.5rem;
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+
+::selection {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.site-footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem; /* Abstand nach oben zum Produkt */
+}
+
+/* --- DAS GROSSE HAUPTBILD --- */
+.main-photo {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    margin-bottom: 1rem; /* Abstand zur Galerie darunter */
+    transition: transform var(--transition-duration);
+}
+
+/* --- DIE GALERIE (Thumbnails) --- */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Erstellt exakt 3 gleich große Spalten */
+    gap: 1rem;
+}
+
+.image-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    opacity: 0.6; /* Macht die Bilder leicht durchsichtig */
+    border: 2px solid transparent;
+    transition: opacity var(--transition-duration), transform var(--transition-duration), border var(--transition-duration);
+    cursor: pointer; /* Zeigt eine Klick-Hand */
+}
+
+/* Hover-Effekt und aktives Bild in der Galerie */
+.image-gallery img:hover, 
+.image-gallery img.active {
+    opacity: 1; 
+    transform: translateY(-2px); 
+    border-color: var(--primary-color); /* Blauer Rahmen */
+}
+
+/*Warenkorb*/
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background-color: white;
+    z-index: 1000;
+   box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+   transition: right 0.4s ease;
+   display: flex;
+   flex-direction: column;
+}
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+.cart-items {
+    flex: 1; /* Das ist der wichtigste Befehl: Er füllt den Raum aus! */
+    padding: 1.5rem;
+    overflow-y: auto; /* Falls viele Produkte drin sind, kann man hier scrollen */
+}
+.cart-footer {
+    padding: 1.5rem;
+    background-color: var(--secondary-color);
+    border-top: 1px solid #ddd;
+}
+.section-title {
+    background-color: var(--primary-color);
+    color: white;
+    display: inline-block; /* Damit der Hintergrund nicht über die ganze Breite geht */
+    padding: 0.5rem 1.5rem; /* Innenabstand: Damit der Text nicht am Rand klebt */
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;   /* Außenabstand: Damit Platz zu den Produkten ist */
+}
